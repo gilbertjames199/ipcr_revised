@@ -43,7 +43,7 @@
                                 </td>
                                 <td>{{ accomp.employee_name }}
                                     <span
-                                        v-if="accomp.pending_count == 1 && accomp.coaching_reports == 0 &&
+                                        v-if="accomp.pending_count == 0 && accomp.coaching_reports == 0 &&
                                         (
                                             (accomp.year == 2026 && accomp.sem == 2) ||
                                             accomp.year > 2026
@@ -2176,7 +2176,8 @@ export default {
 
             // alert(redirect_url);
             // REDIRECTING USERS TO COACHING REPORT
-            if (accomp_object.pending_count == 1 && accomp_object.coaching_reports == 0) {
+            // alert(accomp_object.pending_count +" pending count")
+            if (accomp_object.pending_count == 0 && accomp_object.coaching_reports == 0) {
                 if(parseFloat(e_year)==2026){
                     if(parseFloat(sem)>1)
                     {

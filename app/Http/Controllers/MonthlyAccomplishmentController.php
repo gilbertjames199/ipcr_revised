@@ -50,7 +50,7 @@ class MonthlyAccomplishmentController extends Controller
             'ipcrSemestral.next_higher1',
             'ipcrSemestral.probationaryTemporaryEmployee',
         ])
-            ->when($request->status, function($query)use($request){
+            ->when($request->status, function ($query) use ($request) {
                 $query->where('status', $request->status);
             })
             ->whereHas('ipcrSemestral', function ($query) use ($empl_code) {
@@ -64,7 +64,7 @@ class MonthlyAccomplishmentController extends Controller
                                 ->where('ipcr_monthly_accomplishments.status', '>', '0')
                                 ->where('ipcr_monthly_accomplishments.status', '<', '2');
                         });
-                    })
+                })
                     ->where('year', '>', '2024');
             })
             ->when($request->search,  function ($query, $searchItem) use ($request) {
@@ -127,7 +127,12 @@ class MonthlyAccomplishmentController extends Controller
                 $coaching_reports  = CoachingReport::where('employee_cats_id', $item->ipcrSemestral->employee_code)->count();
                 // dd($coaching_reports);
                 // dd($item);
-
+                // dd($item->ipcrSemestral->id);
+                if ($item->ipcrSemestral->id == 16548) {
+                    // dd($pendingCount);
+                } else {
+                    // dd("fsdfjhksdjkfdhsfdsf1;", $item->ipcrSemestral);
+                }
                 return [
                     //SEMESTRAL
                     'id' => $item->ipcrSemestral->id,
@@ -148,17 +153,17 @@ class MonthlyAccomplishmentController extends Controller
                     'month' => $item->month,
                     'a_year' => $item->year,
                     'a_status' => $item->status,
-                    'prob_type'=>$item->ipcrSemestral->prob_type,
-                    'date_from' => ($index !== null && isset($dateFrom[floatval($index)-1])) ? $dateFrom[floatval($index)-1] : null,
-                    'date_to'   => ($index !== null && isset($dateTo[floatval($index)-1]))   ? $dateTo[floatval($index)-1]   : null,
+                    'prob_type' => $item->ipcrSemestral->prob_type,
+                    'date_from' => ($index !== null && isset($dateFrom[floatval($index) - 1])) ? $dateFrom[floatval($index) - 1] : null,
+                    'date_to'   => ($index !== null && isset($dateTo[floatval($index) - 1]))   ? $dateTo[floatval($index) - 1]   : null,
                     'employment_type_descr' => $item->ipcrSemestral->employment_type,
                     'pgHead' => $item->ipcrSemestral->pg_dept_head,
                     'emp_type' => employee_division_head($item->ipcrSemestral->userEmployee->empl_id),
-                    'pending_count' =>$pendingCount,
-                    'coaching_reports'=>$coaching_reports
+                    'pending_count' => $pendingCount,
+                    'coaching_reports' => $coaching_reports
                 ];
             });
-        // dd($accomplishments);
+        // dd($accomplishments->pluck('employee_name'), $accomplishments->pluck('id'));
         // dd(request()->getSchemeAndHttpHost());
         $emp = UserEmployees::where('empl_id', auth()->user()->username)
             ->first();
@@ -436,7 +441,8 @@ class MonthlyAccomplishmentController extends Controller
             ->with($th, $msg);
     }
     // SAVING SCORES
-    public function saveScoresMain(Request $request){
+    public function saveScoresMain(Request $request)
+    {
         // $monthlyRatings = json_decode($request->monthly_ratings, true);
         $monthlyRatings = $request->input('params.monthly_ratings');
         // dd($monthlyRatings, $request->monthly_ratings, $monthlyRatings2);
@@ -455,11 +461,13 @@ class MonthlyAccomplishmentController extends Controller
             }
         });
     }
-    public function saveScores(Request $request, $status, $acc_id){
+    public function saveScores(Request $request, $status, $acc_id)
+    {
         $this->saveScoresMain($request);
-        return redirect()->back()->with('message','Updated successfully!');
+        return redirect()->back()->with('message', 'Updated successfully!');
     }
-    public function updateStatusAccomp2(Request $request, $status, $acc_id){
+    public function updateStatusAccomp2(Request $request, $status, $acc_id)
+    {
         // dd($request);
         // SAVING SCORES
         $this->saveScoresMain($request);
