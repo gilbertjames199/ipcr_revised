@@ -951,9 +951,14 @@ class MonthlyTargetController extends Controller
     {
         // $emp_code, $sem_id, $month, $year, $month_index
         $month_1 = $month;
-
+        if ($month > 6) {
+            $month_1 = $month - 6;
+        }
         // dd($month_1, $month_index);
         // dd($month, $year);
+
+
+
 
         $data =
             HospitalTarget::with([
@@ -964,8 +969,8 @@ class MonthlyTargetController extends Controller
                 'hDPCR.hospitalOutput.programAndProject',
                 'hDPCR.hospitalOutput.programAndProject.MFO',
                 'ipcr_Semestral',
-                'monthlyTargets' => function ($query) use ($month, $year, $sem_id) {
-                    $query->where('month', $month)
+                'monthlyTargets' => function ($query) use ($month_1, $year, $sem_id) {
+                    $query->where('month', $month_1)
                         ->where('year', $year)
                         ->where('sem_id', $sem_id);
                 },
@@ -977,8 +982,8 @@ class MonthlyTargetController extends Controller
             ])
             ->where('ipcr_semestral_id', $sem_id)
             ->where('employee_code', $emp_code)
-            ->whereHas('monthlyTargets', function ($query) use ($month, $year) {
-                $query->where('month', $month)
+            ->whereHas('monthlyTargets', function ($query) use ($month_1, $year) {
+                $query->where('month', $month_1)
                     ->where('year', $year);
             })
             ->orderBy('pcr_type', 'ASC')
