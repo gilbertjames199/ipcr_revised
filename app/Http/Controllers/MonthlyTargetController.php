@@ -1206,7 +1206,7 @@ class MonthlyTargetController extends Controller
 
 
                     if (optional($ipcr_semestral)->prob_type == 's') {
-                        dd($item);
+                        // dd($item);
                         $daily = Daily_Accomplishment::where('sem_id', $item->ipcr_semestral_id)
                             ->whereMonth('date', $month_1)
                             ->whereYear('date', $year)
