@@ -1143,6 +1143,7 @@ class MonthlyTargetController extends Controller
     protected function getHospitalSPCRData($emp_code, $sem_id, $month, $year)
     {
         $month_1 = $month;
+        // dd($month);
         if (intval($month) > 6) {
             $month_1 = intval($month) - 6;
         }
@@ -1177,7 +1178,7 @@ class MonthlyTargetController extends Controller
             ->orderBy('pcr_type', 'ASC')
             ->get()
             ->map(function ($item) use ($month_1, $emp_code, $year) {
-                // dd($month_1, $emp_code, $year);
+                // dd($month_1, $emp_code, $year, $item);
                 // dd($item->monthlyTargets);
                 $daily = [];
                 // dd($item);
@@ -1205,6 +1206,7 @@ class MonthlyTargetController extends Controller
 
 
                     if (optional($ipcr_semestral)->prob_type == 's') {
+                        dd($item);
                         $daily = Daily_Accomplishment::where('sem_id', $item->ipcr_semestral_id)
                             ->whereMonth('date', $month_1)
                             ->whereYear('date', $year)
@@ -1286,6 +1288,8 @@ class MonthlyTargetController extends Controller
                 // dd(count($daily));
                 // dd($item);
                 // if($item->pcr_type)
+                // dd($monthlyTarget);
+                $monthlyTarget = $item->monthlyTargets[0] ?? $item->monthlyTargets->first();
                 return [
                     "type" => $item->type,
                     "ipcr_type" => $item->pcr_type,
@@ -1304,15 +1308,25 @@ class MonthlyTargetController extends Controller
                     "efficiency2" => $efficiency2,
                     "efficiency3" => $efficiency3,
                     "timeliness" => $timeliness,
-                    "monthly_rating_id" => $item->monthlyTargets ? $item->monthlyTargets[0]->id : "",
-                    "q1" => $item->monthlyTargets ? ($item->monthlyTargets[0]->q1 ? floatval($item->monthlyTargets[0]->q1) : 0) : "0",
-                    "q2" => $item->monthlyTargets ? ($item->monthlyTargets[0]->q2 ? floatval($item->monthlyTargets[0]->q2) : 0) : "0",
-                    "q3" => $item->monthlyTargets ? ($item->monthlyTargets[0]->q3 ? floatval($item->monthlyTargets[0]->q3) : 0) : "0",
-                    "e1" => $item->monthlyTargets ? ($item->monthlyTargets[0]->e1 ? floatval($item->monthlyTargets[0]->e1) : 0) : "0",
-                    "e2" => $item->monthlyTargets ? ($item->monthlyTargets[0]->e2 ? floatval($item->monthlyTargets[0]->e2) : 0) : "0",
-                    "e3" => $item->monthlyTargets ? ($item->monthlyTargets[0]->e3 ? floatval($item->monthlyTargets[0]->e3) : 0) : "0",
-                    "t1" => $item->monthlyTargets ? ($item->monthlyTargets[0]->t1 ? floatval($item->monthlyTargets[0]->t1) : 0) : "0",
-                    "time" => $item->monthlyTargets ? ($item->monthlyTargets[0]->t1 ? floatval($item->monthlyTargets[0]->t1) : 0) : "0",
+                    // "monthly_rating_id" => $item->monthlyTargets ? $item->monthlyTargets[0]->id : "",
+                    // "monthly_rating_id" => optional($item->monthlyTargets->first())->id ?? "",
+                    "monthly_rating_id" => $monthlyTarget->id ?? "",
+                    "q1" => floatval($monthlyTarget->q1 ?? 0),
+                    "q2" => floatval($monthlyTarget->q2 ?? 0),
+                    "q3" => floatval($monthlyTarget->q3 ?? 0),
+                    "e1" => floatval($monthlyTarget->e1 ?? 0),
+                    "e2" => floatval($monthlyTarget->e2 ?? 0),
+                    "e3" => floatval($monthlyTarget->e3 ?? 0),
+                    "t1" => floatval($monthlyTarget->t1 ?? 0),
+                    "time" => floatval($monthlyTarget->t1 ?? 0),
+                    // "q1" => $item->monthlyTargets ? ($item->monthlyTargets[0]->q1 ? floatval($item->monthlyTargets[0]->q1) : 0) : "0",
+                    // "q2" => $item->monthlyTargets ? ($item->monthlyTargets[0]->q2 ? floatval($item->monthlyTargets[0]->q2) : 0) : "0",
+                    // "q3" => $item->monthlyTargets ? ($item->monthlyTargets[0]->q3 ? floatval($item->monthlyTargets[0]->q3) : 0) : "0",
+                    // "e1" => $item->monthlyTargets ? ($item->monthlyTargets[0]->e1 ? floatval($item->monthlyTargets[0]->e1) : 0) : "0",
+                    // "e2" => $item->monthlyTargets ? ($item->monthlyTargets[0]->e2 ? floatval($item->monthlyTargets[0]->e2) : 0) : "0",
+                    // "e3" => $item->monthlyTargets ? ($item->monthlyTargets[0]->e3 ? floatval($item->monthlyTargets[0]->e3) : 0) : "0",
+                    // "t1" => $item->monthlyTargets ? ($item->monthlyTargets[0]->t1 ? floatval($item->monthlyTargets[0]->t1) : 0) : "0",
+                    // "time" => $item->monthlyTargets ? ($item->monthlyTargets[0]->t1 ? floatval($item->monthlyTargets[0]->t1) : 0) : "0",
                     "visible" => intval($cnt) > 0 ? true : false,
                     "daily" => $daily,
                     "count_daily" => $cnt

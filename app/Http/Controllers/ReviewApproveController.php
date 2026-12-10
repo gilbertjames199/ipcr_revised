@@ -22,10 +22,12 @@ class ReviewApproveController extends Controller
     {
 
         // dd(auth()->user());
+        // dd(DB::connection()->getDatabaseName());
         $empl_code = auth()->user()->username;
         // dd($empl_code);
         $targets_review = $this->ipcr_sem
-            ->with(['userEmployee',
+            ->with([
+                'userEmployee',
                 'probationaryTemporaryEmployee'
             ])
             ->select(
@@ -74,9 +76,10 @@ class ReviewApproveController extends Controller
                     'ipcr__semestrals.immediate_id',
                     'ipcr__semestrals.next_higher',
                     DB::raw('"ipcr" AS type')
-                )->with(['userEmployee',
-                'probationaryTemporaryEmployee'
-            ])
+                )->with([
+                    'userEmployee',
+                    'probationaryTemporaryEmployee'
+                ])
                     ->leftJoin('ipcr_targets', 'ipcr__semestrals.id', '=', 'ipcr_targets.ipcr_semestral_id')
                     ->leftJoin('individual_final_outputs', 'individual_final_outputs.id', 'ipcr_targets.individual_final_output_id')
                     ->join('user_employees', 'user_employees.empl_id', 'ipcr__semestrals.employee_code')
@@ -108,9 +111,10 @@ class ReviewApproveController extends Controller
                     'ipcr__semestrals.immediate_id',
                     'ipcr__semestrals.next_higher',
                     DB::raw('"dpcr" AS type')
-                )->with(['userEmployee',
-                'probationaryTemporaryEmployee'
-            ])
+                )->with([
+                    'userEmployee',
+                    'probationaryTemporaryEmployee'
+                ])
                     ->leftJoin('dpcr_targets', 'ipcr__semestrals.id', '=', 'dpcr_targets.ipcr_semestral_id')
                     ->leftJoin('division_outputs', 'division_outputs.id', 'dpcr_targets.idDPCR')
                     ->join('user_employees', 'user_employees.empl_id', 'ipcr__semestrals.employee_code')
@@ -143,9 +147,10 @@ class ReviewApproveController extends Controller
                     'ipcr__semestrals.immediate_id',
                     'ipcr__semestrals.next_higher',
                     DB::raw('"hos" AS type')
-                )->with(['userEmployee',
-                'probationaryTemporaryEmployee'
-            ])
+                )->with([
+                    'userEmployee',
+                    'probationaryTemporaryEmployee'
+                ])
                     ->leftJoin('hospital_targets', 'ipcr__semestrals.id', '=', 'hospital_targets.ipcr_semestral_id')
                     ->leftJoin('individual_final_outputs', 'individual_final_outputs.id', 'hospital_targets.idIPCR')
                     ->join('user_employees', 'user_employees.empl_id', 'ipcr__semestrals.employee_code')
@@ -179,9 +184,10 @@ class ReviewApproveController extends Controller
                     'ipcr__semestrals.immediate_id',
                     'ipcr__semestrals.next_higher',
                     DB::raw('"hos" AS type')
-                )->with(['userEmployee',
-                'probationaryTemporaryEmployee'
-            ])
+                )->with([
+                    'userEmployee',
+                    'probationaryTemporaryEmployee'
+                ])
                     ->leftJoin('hospital_targets', 'ipcr__semestrals.id', '=', 'hospital_targets.ipcr_semestral_id')
                     ->leftJoin('hospital_individual_outputs', 'hospital_individual_outputs.id', 'hospital_targets.idHIPCR')
                     ->join('user_employees', 'user_employees.empl_id', 'ipcr__semestrals.employee_code')
@@ -214,9 +220,10 @@ class ReviewApproveController extends Controller
                     'ipcr__semestrals.immediate_id',
                     'ipcr__semestrals.next_higher',
                     DB::raw('"hos" AS type')
-                )->with(['userEmployee',
-                'probationaryTemporaryEmployee'
-            ])
+                )->with([
+                    'userEmployee',
+                    'probationaryTemporaryEmployee'
+                ])
                     ->leftJoin('hospital_targets', 'ipcr__semestrals.id', '=', 'hospital_targets.ipcr_semestral_id')
                     ->leftJoin('hospital_section_outputs', 'hospital_section_outputs.id', 'hospital_targets.idHSPCR')
                     ->join('user_employees', 'user_employees.empl_id', 'ipcr__semestrals.employee_code')
@@ -249,9 +256,10 @@ class ReviewApproveController extends Controller
                     'ipcr__semestrals.immediate_id',
                     'ipcr__semestrals.next_higher',
                     DB::raw('"hos" AS type')
-                )->with(['userEmployee',
-                'probationaryTemporaryEmployee'
-            ])
+                )->with([
+                    'userEmployee',
+                    'probationaryTemporaryEmployee'
+                ])
                     ->leftJoin('hospital_targets', 'ipcr__semestrals.id', '=', 'hospital_targets.ipcr_semestral_id')
                     ->leftJoin('division_outputs', 'division_outputs.id', 'hospital_targets.idDPCR')
                     ->join('user_employees', 'user_employees.empl_id', 'ipcr__semestrals.employee_code')
@@ -283,9 +291,10 @@ class ReviewApproveController extends Controller
                     'ipcr__semestrals.immediate_id',
                     'ipcr__semestrals.next_higher',
                     DB::raw('"hos" AS type')
-                )->with(['userEmployee',
-                'probationaryTemporaryEmployee'
-            ])
+                )->with([
+                    'userEmployee',
+                    'probationaryTemporaryEmployee'
+                ])
                     ->leftJoin('hospital_targets', 'ipcr__semestrals.id', '=', 'hospital_targets.ipcr_semestral_id')
                     ->leftJoin('hospital_division_outputs', 'hospital_division_outputs.id', 'hospital_targets.idHDPCR')
                     ->join('user_employees', 'user_employees.empl_id', 'ipcr__semestrals.employee_code')
@@ -317,9 +326,10 @@ class ReviewApproveController extends Controller
                     'ipcr__semestrals.immediate_id',
                     'ipcr__semestrals.next_higher',
                     DB::raw('"hos" AS type')
-                )->with(['userEmployee',
-                'probationaryTemporaryEmployee'
-            ])
+                )->with([
+                    'userEmployee',
+                    'probationaryTemporaryEmployee'
+                ])
                     ->leftJoin('hospital_targets', 'ipcr__semestrals.id', '=', 'hospital_targets.ipcr_semestral_id')
                     ->leftJoin('hospital_outputs', 'hospital_outputs.id', 'hospital_targets.idHPCR')
                     ->join('user_employees', 'user_employees.empl_id', 'ipcr__semestrals.employee_code')
@@ -351,15 +361,15 @@ class ReviewApproveController extends Controller
                     'target_status' => $item->target_status,
                     'ipcr_code' => $item->ipcr_code,
                     'individual_output' => $item->individual_output,
-                    'performance_measure'=>$item->performance_measure,
+                    'performance_measure' => $item->performance_measure,
                     'immediate_id' => $item->immediate_id,
                     'next_higher' => $item->next_higher,
                     'type' => $item->type,
-                    'probationaryTemporaryEmployee'=>$item->probationaryTemporaryEmployee,
-                    'prob_type'=> $item->prob_type,
+                    'probationaryTemporaryEmployee' => $item->probationaryTemporaryEmployee,
+                    'prob_type' => $item->prob_type,
                 ];
             });
-    // dd($targets_review);
+        // dd($targets_review);
         $targets_approve = $this->ipcr_sem
             ->with(['userEmployee'])
             ->select(
@@ -695,12 +705,12 @@ class ReviewApproveController extends Controller
                     'target_status' => $item->target_status,
                     'ipcr_code' => $item->ipcr_code,
                     'individual_output' => $item->individual_output,
-                    'performance_measure'=>$item->performance_measure,
+                    'performance_measure' => $item->performance_measure,
                     'immediate_id' => $item->immediate_id,
                     'next_higher' => $item->next_higher,
                     'type' => $item->type,
-                    'probationaryTemporaryEmployee'=>$item->probationaryTemporaryEmployee,
-                    'prob_type'=> $item->prob_type,
+                    'probationaryTemporaryEmployee' => $item->probationaryTemporaryEmployee,
+                    'prob_type' => $item->prob_type,
                 ];
             });
         // dd($targets_approve);
