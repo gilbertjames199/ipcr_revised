@@ -1152,7 +1152,7 @@ class MonthlyTargetController extends Controller
         if (intval($month) > 6) {
             $month_1 = intval($month) - 6;
         }
-        // dd("hsec",$month);
+        // dd("hsec", $month);
         // dd($month_1, $sem_id, $emp_code, $year);
         $data =
             HospitalTarget::with([
@@ -1163,11 +1163,11 @@ class MonthlyTargetController extends Controller
                 'hSPCR.hospitalDivisionOutput.hospitalOutput.programAndProject.MFO',
                 'hIPCR',
                 'ipcr_Semestral',
-                'monthlyTargets'
-                => function ($query) use ($month, $year) {
-                    $query->where('month', $month)
-                        ->where('year', $year);
-                },
+                'monthlyTargets',
+                // => function ($query) use ($month, $year) {
+                //     $query->where('month', $month)
+                //         ->where('year', $year);
+                // },
 
                 'monthlyTargets.dailyAccomplishments',
                 'ipcr_Semestral',
@@ -1188,6 +1188,7 @@ class MonthlyTargetController extends Controller
                 $daily = [];
                 // dd($item);
                 $ifo = $item->hSPCR;
+
                 if ($item->monthlyTargets) {
                     $daily = $item->monthlyTargets->flatMap(function ($monthly_item) use ($ifo) {
                         // Ensure dailyAccomplishments is a collection before calling map()
@@ -1200,6 +1201,24 @@ class MonthlyTargetController extends Controller
                         }) : collect();
                     });
                 }
+                // dd($daily);
+                // dd($item->monthlyTargets, $month_1, $daily);
+                $daily_unfiltered = $daily;
+                $fallbackMonth = $month_1;
+                $daily = $daily->filter(function ($item) use ($month_1) {
+                    return Carbon::parse(trim($item['date'], '*'))->month == $month_1;
+                });
+
+                if ($daily->isEmpty()) {
+                    $fallbackMonth = $month_1 < 6 ? $month_1 + 6 : $month_1 - 6;
+
+                    $daily = $daily_unfiltered->filter(function ($item) use ($fallbackMonth) {
+                        return Carbon::parse(trim($item['date'], '*'))->month == $fallbackMonth;
+                    });
+                }
+                // $daily_unfiltered,
+                // dd($daily_unfiltered, $daily, $month_1, $fallbackMonth, $item->monthlyTargets);
+                $daily = $daily->values();
                 $cnt = count($daily);
                 $ipcr_semestral = $item->ipcr_Semestral;
                 $prob_tempo = optional($ipcr_semestral)->probationaryTemporaryEmployee;
@@ -1489,14 +1508,16 @@ class MonthlyTargetController extends Controller
                 if ($item->monthlyTargets) {
                     $daily = $item->monthlyTargets->flatMap(function ($monthly_item) use ($ifo, $month_1) {
                         // Ensure dailyAccomplishments is a collection before calling map()
-                        return $monthly_item->dailyAccomplishments ? $monthly_item->dailyAccomplishments->sortBy('date')->map(function ($daily_item) use ($ifo) {
-                            return [
-                                "individual_output" => $ifo->output,
-                                "description" => $daily_item->description,
-                                "date" => $daily_item->date
-                            ];
-                        }) : collect();
+                        return $monthly_item->dailyAccomplishments ? $monthly_item->dailyAccomplishments->sortBy('date')
+                            ->map(function ($daily_item) use ($ifo) {
+                                return [
+                                    "individual_output" => $ifo->output,
+                                    "description" => $daily_item->description,
+                                    "date" => $daily_item->date
+                                ];
+                            }) : collect();
                     });
+                    // dd($item->monthlyTargets);
                 }
                 $daily1 = $daily;
                 $cnt = count($daily);
