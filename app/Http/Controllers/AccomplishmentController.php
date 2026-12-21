@@ -874,7 +874,9 @@ class AccomplishmentController extends Controller
                     "Accomplishment_type" => $item->type,
                     "DivisionOutput" => $div_output,
                     "PPA" => $ppa,
-                    "MFO" => $mfo
+                    "MFO" => $mfo,
+                    "mfo_desc" => $mfo,
+                    "paps_desc" => $ppa
                 ];
             })
             ->values();
