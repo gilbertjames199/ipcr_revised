@@ -764,6 +764,9 @@ class AccomplishmentController extends Controller
                 // dd($item);
 
                 $ifo_id = 0;
+                $div_output = "";
+                $ppa = "";
+                $mfo = "";
                 $output = "";
                 $pm = "";
                 $pres_period = "";
@@ -781,9 +784,11 @@ class AccomplishmentController extends Controller
                     $target_type = $hos->type;
                     $output = "";
                     $ifo_id = $hos->idHIPCR;
+
                     if ($item->type == 'ipcr') {
                         $ifo_id = $hos->idIPCR;
                         if ($hos->ipcr) {
+                            // dd($hos->divisionOutput, $hos);
                             $ipcr = $hos->ipcr;
                             $output = $ipcr->individual_output;
                             $pm = $ipcr->performance_measure;
@@ -796,6 +801,19 @@ class AccomplishmentController extends Controller
                             $e3 = $ipcr->efficiency3;
                             $t1 = $ipcr->timeliness;
                             $type = $ipcr->type;
+                            // 'hpcrTargets.ipcr.divisionOutput.programAndProject.MFO',
+                            // dd($ipcr->divisionOutput);
+                            if ($ipcr->divisionOutput) {
+                                $div_output_obj = $ipcr->divisionOutput;
+                                $div_output = optional($div_output_obj)->output;
+                                // dd($div_output_obj->programAndProject);
+                                if ($div_output_obj->programAndProject) {
+                                    $ppa_main = $div_output_obj->programAndProject;
+                                    // dd($ppa_main);
+                                    $ppa = optional($ppa_main)->paps_desc;
+                                    // dd($ppa);
+                                }
+                            }
                         }
                     } else {
                         if ($hos->hIPCR) {
@@ -815,7 +833,7 @@ class AccomplishmentController extends Controller
                     }
                     // dd($ifo_id);
                 }
-
+                // dd($ppa);
                 return [
                     "individual_output_id" => $ifo_id,
                     "individual_output" => $output,
@@ -854,6 +872,9 @@ class AccomplishmentController extends Controller
                     'sem_data' => $item->ipcr_Semestral,
                     "monthly_accomp" => $item->monthlyAccomplishmentMany ? $item->monthlyAccomplishmentMany : "",
                     "Accomplishment_type" => $item->type,
+                    "DivisionOutput" => $div_output,
+                    "PPA" => $ppa,
+                    "MFO" => $mfo
                 ];
             })
             ->values();
