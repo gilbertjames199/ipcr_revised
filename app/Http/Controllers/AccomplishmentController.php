@@ -779,6 +779,7 @@ class AccomplishmentController extends Controller
                 $t1 = "";
                 $type = "";
                 $target_type = "";
+                // dd($item);
                 if ($item->hpcrTargets) {
                     $hos = $item->hpcrTargets;
                     $target_type = $hos->type;
@@ -829,11 +830,18 @@ class AccomplishmentController extends Controller
                             $e3 = $hIPCR->efficiency3;
                             $t1 = $hIPCR->timeliness;
                             $type = $hIPCR->type;
+
+                            $div_output = optional(optional(optional($hIPCR->hospitalSectionOutput)->hospitalDivisionOutput)->hospitalOutput)->output;
+
+                            $ppa = optional(optional(optional(optional($hIPCR->hospitalSectionOutput)->hospitalDivisionOutput)->hospitalOutput)->programAndProject)->paps_desc;
+
+                            $mfo = optional(optional(optional(optional(optional($hIPCR->hospitalSectionOutput)->hospitalDivisionOutput)->hospitalOutput)->programAndProject)->MFO)->mfo_desc;
                         }
                     }
                     // dd($ifo_id);
                 }
                 // dd($ppa);
+                // $ppa=
                 return [
                     "individual_output_id" => $ifo_id,
                     "individual_output" => $output,
